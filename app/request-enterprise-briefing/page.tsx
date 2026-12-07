@@ -45,21 +45,21 @@ const STAKEHOLDER_ROLES = [
 const BRIEFING_TOPICS = [
   { id: "product_workflow", label: "Product workflow", desc: "Workflow Mode and Review Mode purpose.", href: "/kriton-ai" },
   { id: "trust",            label: "Trust",            desc: "The governed evaluation hub.",               href: "/privacy-security" },
-  { id: "compliance",       label: "Compliance",       desc: "Compliance information and evidence status.",href: "/ai-safety-page" },
-  { id: "governance",       label: "Governance",       desc: "Accountability and oversight information.",  href: "/ai-safety-page" },
+  { id: "compliance",       label: "Compliance",       desc: "Compliance information and evidence status.",href: "/governance/ai-safety" },
+  { id: "governance",       label: "Governance",       desc: "Accountability and oversight information.",  href: "/governance/ai-safety" },
   { id: "privacy_security", label: "Privacy & Security", desc: "Privacy and security information owner.", href: "/privacy-security" },
   { id: "due_diligence",    label: "Provider Due Diligence", desc: "Structured provider evaluation.",     href: "/privacy-security" },
-  { id: "accessibility",    label: "Accessibility",    desc: "Posture, evidence and support routes.",      href: "/ai-safety-page" },
+  { id: "accessibility",    label: "Accessibility",    desc: "Posture, evidence and support routes.",      href: "/governance/ai-safety" },
   { id: "technical",        label: "Technical interfaces", desc: "Technical reference when source-approved.", href: "/api-reference" },
   { id: "product_changes",  label: "Product & API changes", desc: "Approved chronological change context.", href: "/api-reference" },
 ];
 
 const SIDEBAR_LINKS = [
   { label: "Trust hub",             href: "/privacy-security" },
-  { label: "Compliance",            href: "/ai-safety-page" },
+  { label: "Compliance",            href: "/governance/ai-safety" },
   { label: "Privacy & Security",    href: "/privacy-security" },
   { label: "Provider Due Diligence",href: "/privacy-security" },
-  { label: "Accessibility",         href: "/ai-safety-page" },
+  { label: "Accessibility",         href: "/governance/ai-safety" },
   { label: "API Reference",         href: "/api-reference" },
   { label: "Release Notes",         href: "/api-reference" },
 ];

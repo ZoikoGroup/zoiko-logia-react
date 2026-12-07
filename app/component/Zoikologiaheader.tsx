@@ -100,7 +100,7 @@ const KRITON_AI: MegaMenu = {
       items: [
         { label: "Kriton™ AI Overview", href: "/kriton-ai", desc: "Source-grounded intelligence for professional judgment.", Icon: Sparkles },
         { label: "Ask Accounting Questions", href: "/ask-accounting-questions", desc: "Multi-tier citation and source verification.", Icon: FileText },
-        { label: "Learning & Practice Mode", href: "/learning-&-practice-mode", desc: "Safe environment for simulation and review.", Icon: GraduationCap },
+        { label: "Learning & Practice Mode", href: "/learning-and-practice-mode", desc: "Safe environment for simulation and review.", Icon: GraduationCap },
       ],
     },
     {
@@ -160,7 +160,7 @@ const SOLUTIONS: MegaMenu = {
 const RESOURCES: MegaMenu = {
   key: "resources",
   label: "Resources",
-  href: "/resource",
+  href: "/resources",
   title: "Resources",
   subtitle: "Research, education, and proof — organized by what you need.",
   Icon: BookOpen,
@@ -168,7 +168,7 @@ const RESOURCES: MegaMenu = {
     {
       label: "Learn",
       items: [
-        { label: "Resource Center", href: "/resource", desc: "The full hub, all in one place.", Icon: LayoutGrid },
+        { label: "Resource Center", href: "/resources", desc: "The full hub, all in one place.", Icon: LayoutGrid },
         { label: "Guides", href: "/guides", desc: "Practical implementation reading.", Icon: FileText },
         { label: "White Papers", href: "/white-papers", desc: "Executive-grade research.", Icon: ScrollText },
         { label: "Webinars", href: "/webinars", desc: "Live and on-demand sessions.", Icon: PlayCircle },
@@ -179,7 +179,7 @@ const RESOURCES: MegaMenu = {
       items: [
         { label: "Case Studies", href: "/case-studies", desc: "Proof, filtered by your use case.", Icon: BarChart3 },
         { label: "ROI Calculator", href: "/roi-calculator", desc: "Model your own directional value.", Icon: Calculator },
-        { label: "Blog", href: "/resource", desc: "Shorter-form perspective pieces.", Icon: PenLine },
+        { label: "Blog", href: "/resources", desc: "Shorter-form perspective pieces.", Icon: PenLine },
         { label: "Glossary", href: "/glossary", desc: "Every term, defined plainly.", Icon: BookOpen },
       ],
     },
@@ -248,7 +248,7 @@ const GOVERNANCE: MegaMenu = {
     {
       label: "Controls",
       items: [
-        { label: "AI Safety", href: "/ai-safety-page", desc: "Risk classification and escalation.", Icon: Lock },
+        { label: "AI Safety", href: "/governance/ai-safety", desc: "Risk classification and escalation.", Icon: Lock },
         { label: "Event Catalog", href: "/governed-ai-accounting", desc: "Every trackable governance event.", Icon: Calendar },
         { label: "QA Release Gates", href: "/governance", desc: "What has to pass before ship.", Icon: ClipboardCheck },
       ],

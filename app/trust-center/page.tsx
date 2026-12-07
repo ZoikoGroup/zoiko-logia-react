@@ -352,7 +352,7 @@ export default function TrustCenterPage() {
                   Request Enterprise Briefing
                 </Link>
                 <Link
-                  href="/resource"
+                  href="/resources"
                   className="inline-flex items-center justify-center rounded-[6px] px-[6px] py-[10px] pb-[11.75px] text-[13.6px] font-semibold leading-[21.76px] text-[#C4CFDA] transition-all hover:text-white"
                 >
                   Back to Resources →

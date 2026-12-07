@@ -212,7 +212,7 @@ export default function ReviewModePage() {
               <p className="mt-8 text-[13.5px] leading-relaxed text-[#9FAAC0]/90">
                 Need to structure or progress the work first?{" "}
                 <Link
-                  href="/learning-&-practice-mode"
+                  href="/learning-and-practice-mode"
                   className="text-[#E8912D] underline decoration-[#E8912D]/60 underline-offset-4 hover:decoration-[#E8912D]"
                 >
                   Workflow Mode
@@ -964,7 +964,7 @@ export default function ReviewModePage() {
               </div>
               <div>
                 <Link
-                  href="/learning-&-practice-mode"
+                  href="/learning-and-practice-mode"
                   className="text-[16px] font-semibold text-[#B8661A] hover:underline"
                 >
                   Explore Workflow Mode →
