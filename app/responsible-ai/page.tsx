@@ -20,7 +20,7 @@ const PRINCIPLES = [
   { title: "Human Accountability Remains Central", body: "Kriton™ supports professional work; it does not remove accountable human review from the decision.", label: "Company Overview", href: "/about-us" },
   { title: "Escalate Rather Than Guess", body: "When source coverage is weak or a matter is high-risk, Kriton™ is designed to clarify, limit, or hand off — not answer with false confidence.", label: "Platform Limits & Escalation", href: "/platform-overview  " },
   { title: "Transparency in Limitations", body: "Limitation language is attached wherever source coverage or context is insufficient — not hidden behind a confident answer.", label: "Explore the Platform", href: "/kriton-ai" },
-  { title: "Evaluation & Release Discipline", body: "Platform behavior is evaluated, benchmarked, and release-controlled before it reaches production.", label: "Evaluation & Benchmarks", href: "/ai-safety-page" },
+  { title: "Evaluation & Release Discipline", body: "Platform behavior is evaluated, benchmarked, and release-controlled before it reaches production.", label: "Evaluation & Benchmarks", href: "/governance/ai-safety" },
   { title: "Privacy & Security by Design", body: "Tenant boundaries, access controls, and data protection are built in, not added after the fact.", label: "Privacy & Security Overview", href: "/privacy-security" },
 ];
 

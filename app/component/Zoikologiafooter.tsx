@@ -64,7 +64,7 @@ const columns: Column[] = [
       { label: "Source Library", href: "/sourced-governed-intelligence" },
       { label: "Knowledge Graph", href: "/accounting-firms" },
       { label: "RAG Engine", href: "/rag-source-bundles" },
-      { label: "AI Safety", href: "/ai-safety-page" },
+      { label: "AI Safety", href: "/governance/ai-safety" },
       { label: "Audit Ledger", href: "/audit-&-assurance-terms" },
     ],
   },
@@ -72,8 +72,8 @@ const columns: Column[] = [
     heading: "KRITON™",
     links: [
       { label: "AI Advisor", href: "/kriton-ai" },
-      { label: "Learning Mode", href: "/learning-&-practice-mode" },
-      { label: "Workflow Mode", href: "/learning-&-practice-mode" },
+      { label: "Learning Mode", href: "/learning-and-practice-mode" },
+      { label: "Workflow Mode", href: "/learning-and-practice-mode" },
       { label: "Review Mode", href: "/review-mode" },
       { label: "Admin Mode", href: "/admin-mode" },
     ],
@@ -102,8 +102,8 @@ const columns: Column[] = [
     links: [
       { label: "Documentation", href: "/documentation" },
       { label: "API Reference", href: "/api-reference" },
-      { label: "Blog", href: "/resource" },
-      { label: "Release Notes", href: "/resource" },
+      { label: "Blog", href: "/resources" },
+      { label: "Release Notes", href: "/resources" },
     ],
   },
   {

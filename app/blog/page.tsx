@@ -131,7 +131,7 @@ export default function BlogPage() {
                 Read the Guides
               </Link>
               <Link
-                href="/resource"
+                href="/resources"
                 className="w-full sm:w-auto rounded-lg border border-[#2b3a50] bg-transparent px-7 py-3.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/5"
               >
                 Back to Resources

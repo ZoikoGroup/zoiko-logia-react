@@ -131,7 +131,7 @@ function Webinars() {
                 Book a Demo
               </Link>
               <Link
-                href="/resource"
+                href="/resources"
                 className="rounded-md border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/5"
               >
                 Back to Resources
