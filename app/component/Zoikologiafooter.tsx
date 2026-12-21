@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Globe, ChevronDown, Layers, ShieldCheck, ClipboardCheck, Users, MapPin } from "lucide-react";
 
 // Social SVG Icons
 function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -45,289 +45,323 @@ function FacebookIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-const ACCENT_TEAL = "#00e5c9";
+const GOLD = "#f5b301";
+const SIGN_IN_URL = "https://app.zoikologia.com/login";
 
 type Column = { heading: string; links: { label: string; href: string }[] };
 
-const footerPills = [
-  "Source-backed workflow design",
-  "Privacy & Security controls",
-  "Audit-ready evidence architecture",
-  "Professional-boundary safeguards",
-  "WCAG 2.2 AA design target",
+const FEATURES = [
+  { Icon: Layers, label: "Source-backed\nintelligence" },
+  { Icon: ShieldCheck, label: "AI\ngovernance" },
+  { Icon: ClipboardCheck, label: "Evidence-ready\nworkflows" },
+  { Icon: Users, label: "Human\noversight" },
 ];
 
-const columns: Column[] = [
+const ROW_ONE: Column[] = [
   {
-    heading: "PLATFORM",
+    heading: "Platform",
     links: [
+      { label: "Platform Overview", href: "/platform" },
       { label: "Source Library", href: "/sourced-governed-intelligence" },
       { label: "Knowledge Graph", href: "/accounting-firms" },
-      { label: "RAG Engine", href: "/rag-source-bundles" },
-      { label: "AI Safety", href: "/governance/ai-safety" },
-      { label: "Audit Ledger", href: "/audit-&-assurance-terms" },
+      { label: "Platform Architecture", href: "/platform-overview" },
+      { label: "Integrations", href: "/enterprise-integrations" },
     ],
   },
   {
-    heading: "KRITON™",
+    heading: "AI Advisor",
     links: [
-      { label: "AI Advisor", href: "/kriton-ai" },
-      { label: "Learning Mode", href: "/learning-and-practice-mode" },
-      { label: "Workflow Mode", href: "/learning-and-practice-mode" },
+      { label: "Meet the AI Advisor", href: "/kriton-ai" },
+      { label: "Ask & Research", href: "/ask-accounting-questions" },
+      { label: "Learning & Practice", href: "/learning-and-practice-mode" },
+      { label: "Workflow Mode", href: "/workflow-mode" },
       { label: "Review Mode", href: "/review-mode" },
-      { label: "Admin Mode", href: "/admin-mode" },
     ],
   },
   {
-    heading: "SOLUTIONS",
+    heading: "Accounting & Finance",
+    links: [
+      { label: "Technical Accounting", href: "/governed-ai-accounting" },
+      { label: "Financial Statements", href: "/enterprise-finance-team" },
+      { label: "Corporate Finance", href: "/cto-finance-leaders" },
+      { label: "Financial Analysis", href: "/enterprise-finance-team" },
+      { label: "Management Reporting", href: "/enterprise-finance-team" },
+    ],
+  },
+  {
+    heading: "Tax, Audit & Compliance",
+    links: [
+      { label: "Tax Intelligence", href: "/tax-professionals" },
+      { label: "Audit & Assurance", href: "/audit-tax-compliance" },
+      { label: "Payroll Intelligence", href: "/payroll-compliance" },
+      { label: "Regulatory Intelligence", href: "/compliance" },
+      { label: "Evidence Management", href: "/audit-&-assurance-terms" },
+    ],
+  },
+  {
+    heading: "Who We Serve",
     links: [
       { label: "Accounting Firms", href: "/accounting-firms" },
-      { label: "Enterprise Finance", href: "/enterprise-finance-team" },
-      { label: "Tax Teams", href: "/tax-professionals" },
-      { label: "Audit Teams", href: "/audit-tax-compliance" },
-      { label: "Education", href: "/educators" },
+      { label: "Tax Professionals", href: "/tax-professionals" },
+      { label: "Audit Firms", href: "/audit-tax-compliance" },
+      { label: "Enterprise Finance Teams", href: "/enterprise-finance-team" },
+      { label: "Business Leaders", href: "/cto-finance-leaders" },
     ],
   },
   {
-    heading: "TRUST",
+    heading: "Education & Learning",
+    links: [
+      { label: "Students", href: "/accounting-education" },
+      { label: "Educators", href: "/educators" },
+      { label: "Universities & Colleges", href: "/accounting-education" },
+      { label: "Learning Center", href: "/learning-and-practice-mode" },
+      { label: "Accounting Glossary", href: "/glossary" },
+    ],
+  },
+];
+
+const ROW_TWO: Column[] = [
+  {
+    heading: "Enterprise",
+    links: [
+      { label: "Enterprise Solutions", href: "/enterprise-finance-team" },
+      { label: "Implementation", href: "/enterprise-integrations" },
+      { label: "Request Pilot", href: "/request-pilot" },
+      { label: "Enterprise Briefing", href: "/request-enterprise-briefing" },
+      { label: "Procurement Support", href: "/procurement-support" },
+    ],
+  },
+  {
+    heading: "Trust & Governance",
     links: [
       { label: "Trust Center", href: "/trust-center" },
+      { label: "Responsible AI", href: "/responsible-ai" },
       { label: "Privacy & Security", href: "/privacy-security" },
-      { label: "Provider Due Diligence", href: "/compliance" },
-      { label: "Accessibility", href: "/accessibility" },
+      { label: "Jurisdictional Coverage", href: "/governance" },
+      { label: "Provider Due Diligence", href: "/provider-due-diligence" },
     ],
   },
   {
-    heading: "RESOURCES",
+    heading: "Resources",
     links: [
+      { label: "Resource Center", href: "/resources" },
+      { label: "Articles & Insights", href: "/blog" },
+      { label: "Research Reports", href: "/white-papers" },
+      { label: "Webinars & Events", href: "/webinars" },
+      { label: "Product Updates", href: "/release-notes" },
+    ],
+  },
+  {
+    heading: "Support & Developers",
+    links: [
+      { label: "Help Center", href: "/contact-us" },
+      { label: "Getting Started", href: "/guides" },
       { label: "Documentation", href: "/documentation" },
       { label: "API Reference", href: "/api-reference" },
-      { label: "Blog", href: "/resources" },
-      { label: "Release Notes", href: "/resources" },
+      { label: "System Status", href: "/compliance" },
     ],
   },
   {
-    heading: "PRICING & ACCESS",
+    heading: "Plans & Access",
     links: [
       { label: "Plans & Pricing", href: "/pricing" },
+      { label: "Compare Plans", href: "/pricing" },
       { label: "Book a Demo", href: "/book-a-demo" },
-      { label: "Request Pilot", href: "/request-pilot" },
-      { label: "Request Enterprise Briefing", href: "/request-enterprise-briefing" },
       { label: "Contact Sales", href: "/contact-sales" },
-      { label: "Procurement Support", href: "/procurement-support" },
-      { label: "Partner Inquiry", href: "/partner-inquiry" },
+      { label: "Sign In", href: SIGN_IN_URL },
     ],
   },
   {
-    heading: "COMPANY",
+    heading: "Company",
     links: [
       { label: "About Us", href: "/about" },
       { label: "Leadership", href: "/leadership" },
       { label: "Careers", href: "/about" },
-      { label: "Partners", href: "/partners" },
-      { label: "Press", href: "/press-media" },
-      { label: "Contact", href: "/contact-us" },
-      { label: "Legal", href: "/legal" },
-      { label: "Zoiko Group", href: "/about" },
+      { label: "Partnerships", href: "/partners" },
+      { label: "Contact Us", href: "/contact-us" },
     ],
+  },
+];
+
+const HEADQUARTERS = [
+  { title: "Global Headquarters", lines: ["1401 21st Street, Suite R", "Sacramento, CA 95811", "United States"] },
+  { title: "European Headquarters", lines: ["167–169 Great Portland Street", "5th Floor, London W1W 5PF", "United Kingdom"] },
+  {
+    title: "Pan African Headquarters",
+    lines: ["9th Floor, 5th Street", "Sandhurst, Sandton", "Johannesburg, Gauteng 2196", "South Africa"],
+  },
+  {
+    title: "Pan Asian Headquarters",
+    lines: ["17, 2nd Floor, 7th Main Road", "II Stage, Hoysala Nagar, Indiranagar", "Bengaluru North, Bengaluru", "Karnataka 560038, India"],
   },
 ];
 
 const LEGAL_LINKS = [
   { label: "Terms of Service", href: "/legal" },
-  { label: "Privacy Policy", href: "/privacy-security" },
-  { label: "Cookie Settings", href: "/cookie-preferences" },
-  { label: "Support", href: "/contact-us" },
-  { label: "System Status", href: "/compliance", external: true },
-  { label: "Security", href: "/privacy-security" },
-  { label: "Accessibility Statement", href: "/accessibility" },
-  { label: "Responsible AI", href: "/responsible-ai" },
+  { label: "Privacy Notice", href: "/privacy-security" },
+  { label: "Cookie Policy", href: "/cookie-preferences" },
+  { label: "Cookie Preferences", href: "/cookie-preferences" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Legal Notices", href: "/legal" },
 ];
+
+const SOCIALS = [
+  { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedInIcon },
+  { label: "X (Twitter)", href: "https://x.com", Icon: XIcon },
+  { label: "YouTube", href: "https://youtube.com", Icon: YouTubeIcon },
+  { label: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
+  { label: "Facebook", href: "https://facebook.com", Icon: FacebookIcon },
+];
+
+function LinkGrid({ columns }: { columns: Column[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6">
+      {columns.map((col) => (
+        <div key={col.heading}>
+          <p className="mb-3 text-[14px] font-bold uppercase tracking-wide" style={{ color: GOLD }}>
+            {col.heading}
+          </p>
+          <ul className="space-y-1.5">
+            {col.links.map((l) => (
+              <li key={`${col.heading}-${l.label}`}>
+                <Link href={l.href} className="text-[14.5px] text-white/90 transition-colors hover:text-[#f5b301]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function ZoikoLogiaFooter() {
   return (
-    <footer className="bg-[#071322] text-slate-300 antialiased">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:py-16">
-
-        {/* ─── Top Brand & Capability Pills Row ─────────────────────────────── */}
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_auto]">
-
-          {/* Left: Brand info */}
-          <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-              <Link href="/" className="flex shrink-0 items-center">
-                <Image
-                  src="/images/zoikologia-logo.png"
-                  alt="ZoikoLogia"
-                  width={216}
-                  height={39}
-                  className="block h-8 w-auto md:h-9"
-                  priority
-                />
-              </Link>
-              <span className="text-[17px] font-normal text-white tracking-tight flex items-center">
-                with Kriton <span className="text-[11px] align-super ml-0.5 text-slate-400">™</span>
-              </span>
-            </div>
-
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: ACCENT_TEAL }}>
-              GOVERNED AI ACCOUNTING INTELLIGENCE PLATFORM
+    <footer className="bg-[#071a30] text-white antialiased">
+      <div className="mx-auto max-w-7xl px-6">
+        {/* ─── CTA band ─────────────────────────────────────────────────────── */}
+        <div className="flex flex-col gap-6 border-b border-[#2b5a8a]/60 py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-[26px] font-bold leading-tight tracking-tight sm:text-[32px]">
+              Explore <span style={{ color: GOLD }}>governed accounting and financial intelligence.</span>
             </p>
-
-            <p className="mt-3 text-[13.5px] leading-relaxed text-slate-400">
-              ZoikoLogia™ with Kriton™ is a governed AI accounting intelligence platform designed to support source-backed accounting, tax, audit, payroll, compliance, finance, and learning workflows.
-            </p>
-
-            <p className="mt-3 text-[13.5px] leading-relaxed text-slate-500">
-              Built for professional work where source authority, privacy, auditability, risk routing, and human judgment matter.
+            <p className="mt-1.5 text-[17px] text-white/85 sm:text-[19px]">
+              See how ZoikoLogia can support your professional workflows.
             </p>
           </div>
-
-          {/* Right: Security & Architecture Pills */}
-          <div className="flex flex-col items-start lg:items-end gap-2.5">
-            {footerPills.map((pill) => (
-              <span
-                key={pill}
-                className="inline-flex items-center gap-2.5 rounded-full border border-teal-950/60 bg-[#0c1e34]/70 px-4 py-1.5 text-[12px] text-slate-300 shadow-sm"
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: ACCENT_TEAL }} />
-                {pill}
-              </span>
-            ))}
+          <div className="flex shrink-0 gap-3">
+            <Link
+              href="/book-a-demo"
+              className="rounded-lg px-6 py-3 text-[16px] font-semibold text-[#0b1f3a] shadow-sm transition hover:brightness-105"
+              style={{ backgroundColor: GOLD }}
+            >
+              Book a Demo
+            </Link>
+            <Link
+              href="/request-pilot"
+              className="rounded-lg border-2 border-white px-6 py-2.5 text-[16px] font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Request Pilot
+            </Link>
           </div>
-
         </div>
 
-        {/* ─── 7-Column Mega Navigation Grid ─────────────────────────────────── */}
-        <nav
-          aria-label="Footer Navigation"
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-slate-800/80 pt-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7"
-        >
-          {columns.map((col) => (
-            <div key={col.heading}>
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
-                {col.heading}
-              </p>
-              <ul className="space-y-2.5">
-                {col.links.map((l) => (
-                  <li key={`${col.heading}-${l.label}`}>
-                    <Link
-                      href={l.href}
-                      className="text-[13px] text-slate-400 transition-colors hover:text-white"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* ─── Brand + pillars ─────────────────────────────────────────────── */}
+        <div className="flex flex-col gap-6 border-b border-[#2b5a8a]/60 py-6 lg:flex-row lg:items-center">
+          <div className="flex items-center gap-6 lg:border-r lg:border-[#2b5a8a]/60 lg:pr-8">
+            <Link href="/" className="shrink-0 rounded-xl bg-white px-6 py-4 shadow-sm">
+              <Image src="/images/zoikologia-logo.png" alt="ZoikoLogia" width={216} height={39} className="h-9 w-auto" />
+            </Link>
+            <p className="hidden max-w-[260px] text-[18px] font-medium leading-snug text-white/95 sm:block">
+              Governed AI accounting and financial intelligence.
+            </p>
+          </div>
+          <ul className="grid flex-1 grid-cols-2 gap-5 sm:grid-cols-4 lg:divide-x lg:divide-[#2b5a8a]/60">
+            {FEATURES.map(({ Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 lg:justify-center lg:px-3">
+                <Icon size={34} strokeWidth={1.8} style={{ color: GOLD }} className="shrink-0" />
+                <span className="whitespace-pre-line text-[16px] font-medium leading-tight">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* ─── Link grid ───────────────────────────────────────────────────── */}
+        <nav aria-label="Footer Navigation">
+          <div className="border-b border-[#2b5a8a]/60 py-8">
+            <LinkGrid columns={ROW_ONE} />
+          </div>
+          <div className="border-b border-[#2b5a8a]/60 py-8">
+            <LinkGrid columns={ROW_TWO} />
+          </div>
         </nav>
 
-        {/* ─── Legal Links & Language Selector Bar ──────────────────────────── */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-slate-800/80 pt-6 lg:flex-row lg:items-center">
-          {/* Legal Navigation Links */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-slate-400">
-            {LEGAL_LINKS.map((item) => (
+        {/* ─── Headquarters ────────────────────────────────────────────────── */}
+        <div className="grid grid-cols-1 gap-8 border-b border-[#2b5a8a]/60 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#2b5a8a]/60">
+          {HEADQUARTERS.map((hq) => (
+            <address key={hq.title} className="flex gap-3 not-italic lg:px-6 lg:first:pl-0">
+              <MapPin size={24} className="mt-0.5 shrink-0" style={{ color: GOLD }} fill={GOLD} stroke="#071a30" />
+              <div>
+                <p className="text-[15px] font-bold uppercase tracking-wide" style={{ color: GOLD }}>
+                  {hq.title}
+                </p>
+                {hq.lines.map((line) => (
+                  <p key={line} className="text-[15px] leading-relaxed text-white/90">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </address>
+          ))}
+        </div>
+
+        {/* ─── Legal bar ───────────────────────────────────────────────────── */}
+        <div className="border-b border-[#2b5a8a]/60 py-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-y-2 text-[14.5px] text-white/90">
+              {LEGAL_LINKS.map((item, i) => (
+                <span key={item.label} className="flex items-center">
+                  {i > 0 && <span aria-hidden className="mx-5 h-5 w-px bg-[#2b5a8a]" />}
+                  <Link href={item.href} className="transition-colors hover:text-[#f5b301]">
+                    {item.label}
+                  </Link>
+                </span>
+              ))}
+            </div>
+            <button
+              suppressHydrationWarning
+              type="button"
+              className="inline-flex items-center gap-2.5 text-[15px] font-medium text-white/90 transition-colors hover:text-white lg:border-l lg:border-[#2b5a8a] lg:pl-8"
+            >
+              <Globe size={20} />
+              Global — English
+              <ChevronDown size={16} />
+            </button>
+          </div>
+          <p className="mt-5 text-[14.5px] text-white/85">
+            ZoikoLogia supports professional judgment and does not replace required human review.
+          </p>
+        </div>
+
+        {/* ─── Copyright + socials ─────────────────────────────────────────── */}
+        <div className="flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
+          <p className="text-[15px] text-white/90">© 2026 Zoiko Tech Inc. All rights reserved.</p>
+          <div className="flex items-center gap-5 text-white">
+            {SOCIALS.map(({ label, href, Icon }) => (
               <Link
-                key={item.label}
-                href={item.href}
-                className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="transition-colors hover:text-[#f5b301]"
               >
-                {item.label}
-                {item.external && <ArrowUpRight size={12} className="opacity-70" />}
+                <Icon className="h-6 w-6" />
               </Link>
             ))}
           </div>
-
-          {/* Region / Language Selector */}
-          <div className="shrink-0">
-            <button suppressHydrationWarning
-              type="button"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/50 px-3.5 py-1.5 text-[12px] font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
-            >
-              <Globe size={13} className="text-slate-400" />
-              <span>United States — English</span>
-              <ChevronDown size={13} className="text-slate-400" />
-            </button>
-          </div>
         </div>
-
-        {/* ─── Trademarks, Disclaimers & Headquarters ───────────────────────── */}
-        <div className="mt-8 space-y-3.5 text-[12px] leading-relaxed text-slate-500">
-          <p>
-            © 2026 ZoikoLogia™ and Kriton™ are trademarks of Zoiko Tech Inc. ZoikoLogia™ refers to the platform. Kriton™ refers to the AI advisor within ZoikoLogia™.
-          </p>
-          <p>
-            ZoikoLogia™ with Kriton™ supports professional judgment. It does not replace qualified accountants, auditors, tax professionals, compliance officers, statutory obligations, audit opinions, tax determinations, filings, or required human review.
-          </p>
-
-          <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 md:gap-8">
-            <div>
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400">USA HEADQUARTERS</p>
-              <p className="mt-0.5 text-slate-400">1401 21st Street, Suite R, Sacramento, CA 95811, USA.</p>
-            </div>
-            <div>
-              <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400">EU HEADQUARTERS</p>
-              <p className="mt-0.5 text-slate-400">167-169 Great Portland Street, 5th Floor, London W1W 5PF, UK.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* ─── Bottom Copyright & Social Icons Row ──────────────────────────── */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-800/50 pt-6 text-[12px] text-slate-500 sm:flex-row">
-          <p>© 2026 ZoikoLogia | All rights reserved.</p>
-
-          {/* Social Icons */}
-          <div className="flex items-center gap-4 text-slate-400">
-            <Link
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="transition-colors hover:text-white"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://x.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X (Twitter)"
-              className="transition-colors hover:text-white"
-            >
-              <XIcon className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="transition-colors hover:text-white"
-            >
-              <YouTubeIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="transition-colors hover:text-white"
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="transition-colors hover:text-white"
-            >
-              <FacebookIcon className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-
       </div>
     </footer>
   );

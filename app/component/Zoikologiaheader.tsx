@@ -8,12 +8,13 @@ import {
   LayoutGrid, FileText, Network, Layers, ScrollText, BarChart3, Plug,
   Building2, Briefcase, ShieldCheck, CalendarDays, GraduationCap,
   Shield, Check, Lock, Calendar, ClipboardCheck,
-  BookOpen, Calculator, PenLine, PlayCircle, Sparkles,
+  BookOpen, Calculator, PenLine, PlayCircle, Sparkles, Globe, Search,
   type LucideIcon,
 } from "lucide-react";
 
-const AMBER = "#e59819";
-const TEAL = "#0d9488";
+const GOLD = "#f5b301";
+const NAVY = "#0b1f3a";
+const SIGN_IN_URL = "https://app.zoikologia.com/login";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -89,9 +90,9 @@ const PLATFORM: MegaMenu = {
 
 const KRITON_AI: MegaMenu = {
   key: "kriton-ai",
-  label: "Kriton™ AI Advisor",
+  label: "AI Advisor",
   href: "/kriton-ai",
-  title: "Kriton™ AI Advisor",
+  title: "AI Advisor",
   subtitle: "Grounded in authoritative sources, not statistical guessing.",
   Icon: Sparkles,
   columns: [
@@ -229,28 +230,30 @@ const COMPANY: MegaMenu = {
   },
 };
 
-const GOVERNANCE: MegaMenu = {
-  key: "governance",
-  label: "Governance",
-  href: "/governance",
-  title: "Governance",
-  subtitle: "How Kriton™'s behavior is controlled, tested, and bounded.",
+const TRUST_CENTER: MegaMenu = {
+  key: "trust-center",
+  label: "Trust Center",
+  href: "/trust-center",
+  title: "Trust Center",
+  subtitle: "How the AI Advisor's behavior is controlled, tested, and bounded.",
   Icon: Shield,
   columns: [
     {
-      label: "Principles",
+      label: "Trust",
       items: [
-        { label: "Governance Overview", href: "/governance", desc: "The full control architecture.", Icon: Shield },
+        { label: "Trust Center", href: "/trust-center", desc: "Security, privacy, and governance in one place.", Icon: ShieldCheck },
         { label: "Responsible AI", href: "/responsible-ai", desc: "Six principles behind every answer.", Icon: Check },
-        { label: "Source Authority", href: "/governance", desc: "Tiers, versioning, licensing.", Icon: FileText },
+        { label: "Privacy & Security", href: "/privacy-security", desc: "Data protection and access controls.", Icon: Lock },
+        { label: "Provider Due Diligence", href: "/provider-due-diligence", desc: "What reviewers need to assess us.", Icon: ClipboardCheck },
       ],
     },
     {
-      label: "Controls",
+      label: "Governance",
       items: [
+        { label: "Governance Overview", href: "/governance", desc: "The full control architecture.", Icon: Shield },
         { label: "AI Safety", href: "/governance/ai-safety", desc: "Risk classification and escalation.", Icon: Lock },
         { label: "Event Catalog", href: "/governed-ai-accounting", desc: "Every trackable governance event.", Icon: Calendar },
-        { label: "QA Release Gates", href: "/governance", desc: "What has to pass before ship.", Icon: ClipboardCheck },
+        { label: "Source Authority", href: "/governance", desc: "Tiers, versioning, licensing.", Icon: FileText },
       ],
     },
   ],
@@ -270,14 +273,15 @@ const ALL_MEGA_MENUS: MegaMenu[] = [
   SOLUTIONS,
   RESOURCES,
   COMPANY,
-  GOVERNANCE,
+  TRUST_CENTER,
 ];
 
 // Main navigation items shown in header bar
 const MAIN_NAV_ITEMS: { key?: string; label: string; href?: string; isMega?: boolean }[] = [
   { key: "platform", label: "Platform", isMega: true },
-  { key: "kriton-ai", label: "Kriton™ AI Advisor", isMega: true },
+  { key: "kriton-ai", label: "AI Advisor", isMega: true },
   { key: "solutions", label: "Solutions", isMega: true },
+  { key: "trust-center", label: "Trust Center", isMega: true },
   { key: "resources", label: "Resources", isMega: true },
   { label: "Pricing", href: "/pricing", isMega: false },
 ];
@@ -285,8 +289,8 @@ const MAIN_NAV_ITEMS: { key?: string; label: string; href?: string; isMega?: boo
 // Top strip navigation items
 const TOP_NAV_ITEMS: { key?: string; label: string; href?: string; isMega?: boolean }[] = [
   { key: "company", label: "Company", isMega: true },
-  { key: "governance", label: "Governance", isMega: true },
-  { label: "Privacy & Security", href: "/privacy-security", isMega: false },
+  { label: "Help Center", href: "/contact-us", isMega: false },
+  { label: "Contact Sales", href: "/contact-sales", isMega: false },
 ];
 
 // ─── Mega panel component ──────────────────────────────────────────────────────
@@ -298,7 +302,7 @@ function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => voi
     <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10">
       {/* Panel header */}
       <div className="flex items-center gap-3.5 border-b border-slate-100 bg-slate-50/60 px-6 py-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0d9488] border border-teal-100/80">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#a86b00] border border-amber-100/80">
           <Icon size={18} strokeWidth={2} />
         </span>
         <div>
@@ -311,20 +315,20 @@ function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => voi
       <div className="grid md:grid-cols-3">
         {menu.columns.map((col) => (
           <div key={col.label} className="border-b border-slate-100 p-5 md:border-b-0 md:border-r">
-            <p className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0d9488]">{col.label}</p>
+            <p className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#a86b00]">{col.label}</p>
             <ul className="space-y-3">
               {col.items.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="group flex gap-3 rounded-lg p-1.5 -mx-1.5 transition-colors hover:bg-teal-50/40 outline-none focus-visible:ring-2 focus-visible:ring-[#0d9488]"
+                    className="group flex gap-3 rounded-lg p-1.5 -mx-1.5 transition-colors hover:bg-amber-50/40 outline-none focus-visible:ring-2 focus-visible:ring-[#a86b00]"
                   >
-                    <span className="mt-0.5 shrink-0 text-slate-400 transition-colors group-hover:text-[#0d9488]">
+                    <span className="mt-0.5 shrink-0 text-slate-400 transition-colors group-hover:text-[#a86b00]">
                       <item.Icon size={16} strokeWidth={1.8} />
                     </span>
                     <span>
-                      <span className="block text-[13.5px] font-semibold leading-snug text-[#16233d] transition-colors group-hover:text-[#0d9488]">
+                      <span className="block text-[13.5px] font-semibold leading-snug text-[#16233d] transition-colors group-hover:text-[#a86b00]">
                         {item.label}
                       </span>
                       <span className="mt-0.5 block text-[12px] leading-relaxed text-slate-500">
@@ -357,8 +361,8 @@ function MegaPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => voi
           <Link
             href={menu.highlight.ctaHref}
             onClick={onNavigate}
-            className="mt-3.5 block rounded-lg py-2.5 px-4 text-center text-[13px] font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
-            style={{ backgroundColor: AMBER }}
+            className="mt-3.5 block rounded-lg py-2.5 px-4 text-center text-[13px] font-semibold text-[#0b1f3a] shadow-sm transition-opacity hover:opacity-90"
+            style={{ backgroundColor: GOLD }}
           >
             {menu.highlight.cta}
           </Link>
@@ -421,8 +425,9 @@ export default function ZoikoLogiaHeader() {
   return (
     <div className="relative z-50 w-full" onMouseLeave={scheduleClose}>
       {/* ─── Top Utility Strip ──────────────────────────────────────────────── */}
-      <div className="hidden border-b border-gray-200 bg-[#f8f9fa] lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-7 px-6 py-2">
+      <div className="hidden lg:block" style={{ backgroundColor: NAVY }}>
+        <div className="mx-auto flex max-w-7xl items-center justify-end gap-7 px-6 py-2.5">
+          <span className="mr-auto text-[14px] font-semibold text-white">A Zoiko Tech company</span>
           {TOP_NAV_ITEMS.map((item) => {
             if (item.isMega && item.key) {
               const mega = ALL_MEGA_MENUS.find((m) => m.key === item.key);
@@ -436,12 +441,12 @@ export default function ZoikoLogiaHeader() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenKey(isOpen ? null : mega.key)}
                     onFocus={() => { cancelClose(); setOpenKey(mega.key); }}
-                    className={`flex items-center gap-1 text-[13px] font-normal transition-colors ${
-                      isOpen ? "text-[#16233d] font-medium" : "text-[#5a6578] hover:text-[#16233d]"
+                    className={`flex items-center gap-1 text-[13.5px] font-medium transition-colors ${
+                      isOpen ? "text-[#f5b301]" : "text-white/90 hover:text-white"
                     }`}
                   >
                     {item.label}
-                    <ChevronDown size={13} className={`text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-slate-700" : ""}`} />
+                    <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
                 </div>
               );
@@ -452,12 +457,30 @@ export default function ZoikoLogiaHeader() {
                 key={item.label}
                 href={item.href || "#"}
                 onMouseEnter={scheduleClose}
-                className="text-[13px] font-normal text-[#5a6578] transition-colors hover:text-[#16233d]"
+                className="text-[13.5px] font-medium text-white/90 transition-colors hover:text-white"
               >
                 {item.label}
               </Link>
             );
           })}
+          <button
+            suppressHydrationWarning
+            type="button"
+            onMouseEnter={scheduleClose}
+            className="flex items-center gap-1.5 text-[13.5px] font-medium text-white/90 transition-colors hover:text-white"
+          >
+            <Globe size={16} />
+            Global — English
+            <ChevronDown size={14} />
+          </button>
+          <Link
+            href="/resources"
+            aria-label="Search resources"
+            onMouseEnter={scheduleClose}
+            className="text-white/90 transition-colors hover:text-white"
+          >
+            <Search size={18} />
+          </Link>
         </div>
       </div>
 
@@ -492,13 +515,13 @@ export default function ZoikoLogiaHeader() {
                       onClick={() => setOpenKey(isOpen ? null : mega.key)}
                       onFocus={() => { cancelClose(); setOpenKey(mega.key); }}
                       className={`flex items-center gap-1.5 py-1 text-[14px] font-medium transition-colors ${
-                        isOpen ? "text-[#0d9488]" : "text-[#16233d] hover:text-[#0d9488]"
+                        isOpen ? "text-[#a86b00]" : "text-[#16233d] hover:text-[#a86b00]"
                       }`}
                     >
                       {item.label}
                       <ChevronDown
                         size={14}
-                        className={`text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#0d9488]" : ""}`}
+                        className={`text-slate-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#a86b00]" : ""}`}
                       />
                     </button>
                   </div>
@@ -510,7 +533,7 @@ export default function ZoikoLogiaHeader() {
                   key={item.label}
                   href={item.href || "#"}
                   onMouseEnter={scheduleClose}
-                  className="py-1 text-[14px] font-medium text-[#16233d] transition-colors hover:text-[#0d9488]"
+                  className="py-1 text-[14px] font-medium text-[#16233d] transition-colors hover:text-[#a86b00]"
                 >
                   {item.label}
                 </Link>
@@ -520,24 +543,25 @@ export default function ZoikoLogiaHeader() {
 
           {/* Right Action Buttons */}
           <div className="flex shrink-0 items-center gap-3">
+            <span aria-hidden className="hidden h-7 w-px bg-slate-300 xl:block" />
             <Link
-              href="/about"
-              className="hidden text-[14px] font-medium text-[#16233d] transition-colors hover:text-[#0d9488] sm:inline-block px-2 py-1.5"
+              href={SIGN_IN_URL}
+              className="hidden px-2 py-1.5 text-[15px] font-medium text-[#0b1f3a] transition-colors hover:text-[#a86b00] sm:inline-block"
             >
               Sign In
             </Link>
 
             <Link
               href="/book-a-demo"
-              className="hidden rounded-lg px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all hover:opacity-95 sm:inline-block"
-              style={{ backgroundColor: AMBER }}
+              className="hidden rounded-lg px-5 py-2.5 text-[15px] font-semibold text-[#0b1f3a] shadow-sm transition-all hover:brightness-105 sm:inline-block"
+              style={{ backgroundColor: GOLD }}
             >
               Book a Demo
             </Link>
 
             <Link
               href="/request-pilot"
-              className="hidden rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-[14px] font-semibold text-[#16233d] transition-colors hover:bg-slate-50 sm:inline-block"
+              className="hidden rounded-lg border-2 border-[#0b1f3a] bg-white px-5 py-2 text-[15px] font-semibold text-[#0b1f3a] transition-colors hover:bg-slate-50 sm:inline-block"
             >
               Request Pilot
             </Link>
@@ -592,14 +616,14 @@ export default function ZoikoLogiaHeader() {
                         <div className="bg-slate-50/70 px-6 pb-4 pt-1">
                           {mega.columns.map((col) => (
                             <div key={col.label} className="pt-3">
-                              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d9488]">{col.label}</p>
+                              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#a86b00]">{col.label}</p>
                               <ul className="space-y-2.5">
                                 {col.items.map((it) => (
                                   <li key={it.label}>
                                     <Link
                                       href={it.href}
                                       onClick={() => setMobileOpen(false)}
-                                      className="flex gap-3 text-slate-700 active:text-[#0d9488]"
+                                      className="flex gap-3 text-slate-700 active:text-[#a86b00]"
                                     >
                                       <span className="mt-0.5 shrink-0 text-slate-400">
                                         <it.Icon size={15} strokeWidth={1.8} />
@@ -619,8 +643,8 @@ export default function ZoikoLogiaHeader() {
                             <Link
                               href={mega.highlight.ctaHref}
                               onClick={() => setMobileOpen(false)}
-                              className="block rounded-lg py-2.5 text-center text-[13px] font-semibold text-white shadow-sm"
-                              style={{ backgroundColor: AMBER }}
+                              className="block rounded-lg py-2.5 text-center text-[13px] font-semibold text-[#0b1f3a] shadow-sm"
+                              style={{ backgroundColor: GOLD }}
                             >
                               {mega.highlight.cta}
                             </Link>
@@ -666,14 +690,14 @@ export default function ZoikoLogiaHeader() {
                           <div className="bg-slate-100/60 px-6 pb-3 pt-1">
                             {mega.columns.map((col) => (
                               <div key={col.label} className="pt-2">
-                                <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#0d9488]">{col.label}</p>
+                                <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#a86b00]">{col.label}</p>
                                 <ul className="space-y-2">
                                   {col.items.map((it) => (
                                     <li key={it.label}>
                                       <Link
                                         href={it.href}
                                         onClick={() => setMobileOpen(false)}
-                                        className="flex gap-2.5 text-slate-700 active:text-[#0d9488]"
+                                        className="flex gap-2.5 text-slate-700 active:text-[#a86b00]"
                                       >
                                         <span className="mt-0.5 shrink-0 text-slate-400">
                                           <it.Icon size={14} strokeWidth={1.8} />
@@ -713,8 +737,8 @@ export default function ZoikoLogiaHeader() {
               <Link
                 href="/book-a-demo"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg py-3 text-center text-[14px] font-semibold text-white shadow-sm"
-                style={{ backgroundColor: AMBER }}
+                className="block rounded-lg py-3 text-center text-[14px] font-semibold text-[#0b1f3a] shadow-sm"
+                style={{ backgroundColor: GOLD }}
               >
                 Book a Demo
               </Link>
@@ -726,7 +750,7 @@ export default function ZoikoLogiaHeader() {
                 Request Pilot
               </Link>
               <Link
-                href="/about"
+                href={SIGN_IN_URL}
                 onClick={() => setMobileOpen(false)}
                 className="block py-2 text-center text-[14px] font-medium text-slate-600 active:text-slate-900"
               >
