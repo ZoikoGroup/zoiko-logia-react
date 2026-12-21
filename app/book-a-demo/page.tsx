@@ -2,16 +2,24 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { inter } from "../fonts/fonts";
-import { sourceSerif as serif } from "../fonts/sourceSerif";
-import { Clock, Check, MessageSquare, Shield, Plus, Minus } from "lucide-react";
+import {
+  Clock, FileText, ShieldCheck, Check, ArrowRight, CalendarDays, ChevronDown,
+  Layers, FileCheck, Users,
+} from "lucide-react";
 
 // ─── TOKENS ─────────────────────────────────────────────────────────────────────
-// #F7F3EA page · #FFFFFF card · #E3DED2 border · #071A33 label · #0C2440 heading
-// #152436 input text · #8A94A0 placeholder · #5C6672 body · #00BFA6 teal
-// #EE9327 amber · #1F3A5C icon
+// #F7F5F0 page · #FFFFFF card · #D6DAE0 border · #0C2440 heading/label
+// #3A4654 body · #8A94A0 placeholder · #F39A1E amber
 
 // ─── DATA ──────────────────────────────────────────────────────────────────────
+const COUNTRIES = [
+  "United States", "United Kingdom", "Canada", "Australia", "India", "South Africa",
+  "Ireland", "Germany", "France", "Netherlands", "Singapore", "United Arab Emirates",
+  "New Zealand", "Nigeria", "Kenya", "Other",
+];
+
 const TEAM_SIZES = ["1–10", "11–50", "51–200", "201–1,000", "1,000+"];
 
 const USE_CASES = [
@@ -25,42 +33,62 @@ const USE_CASES = [
   "Other",
 ];
 
-const TIMES = ["No preference", "Morning (9am–12pm)", "Afternoon (12pm–4pm)", "Late afternoon (4pm–6pm)"];
-
-const PROMISES = [
-  { icon: Clock, title: "30 minutes, no pressure", body: "A focused walkthrough, not a sales pitch — you can ask us to stop and go deeper anywhere." },
-  { icon: Check, title: "Tailored to your role", body: "We'll walk through the workflow modes and source controls most relevant to your team." },
-  { icon: MessageSquare, title: "Bring a real question", body: "Optional, but the best demos start with an actual accounting question from your work." },
-  { icon: Shield, title: "Trust questions welcome", body: "Security, privacy, and governance questions are fair game — we'll route deeper ones to the right person." },
+const EXPECT = [
+  { icon: Clock, text: "30-minute personalized walkthrough" },
+  { icon: FileText, text: "Source-backed research and review workflows" },
+  { icon: ShieldCheck, text: "Discuss privacy, governance and enterprise needs" },
 ];
 
-const FAQS = [
-  { q: "How long is the demo?", a: "About 30 minutes, with room to go longer if there's more you want to cover." },
-  { q: "Is it live, or a recorded walkthrough?", a: "Live. A member of our team walks through ZoikoLogia™ with you and answers questions as they come up." },
-  { q: "Do I need to prepare anything?", a: "No. If you have a real accounting question in mind, bring it — just leave out confidential client data." },
-  { q: "Can enterprise teams get a custom session?", a: "Yes. Tell us about your team in the form and we'll shape the session around your workflows, stakeholders, and review requirements." },
-  { q: "Will a security or privacy person be able to answer questions?", a: "Yes. Flag it in the form and we'll bring in someone who can speak to security, privacy, and governance controls." },
+const FEATURES = [
+  { icon: Layers, text: "Source-backed\nintelligence" },
+  { icon: FileCheck, text: "Evidence-ready\nworkflows" },
+  { icon: Users, text: "Human oversight" },
 ];
 
 // ─── STYLES ────────────────────────────────────────────────────────────────────
-const label = "block text-xs font-semibold leading-5 text-[#071A33]";
+const AMBER = "#F39A1E";
+const label = "block text-sm font-semibold leading-5 text-[#0C2440]";
 const field =
-  "mt-1.5 h-11 w-full min-w-0 rounded-lg border border-[#E3DED2] bg-white px-3 text-base text-[#152436] sm:h-10 sm:text-sm [&::-webkit-date-and-time-value]:text-left placeholder:text-[#8A94A0] focus:border-[#00BFA6] focus:outline-none focus:ring-1 focus:ring-[#00BFA6]";
-const serifH = "font-[family-name:var(--font-serif4)] font-semibold text-[#0C2440]";
+  "mt-2 h-11 w-full min-w-0 rounded-md border border-[#C9CED6] bg-white px-4 text-base text-[#0C2440] sm:h-10 sm:text-sm placeholder:text-[#8A94A0] focus:border-[#F39A1E] focus:outline-none focus:ring-1 focus:ring-[#F39A1E]";
 
 function Req() {
-  return <span className="text-[#EE9327]"> *</span>;
+  return <span style={{ color: AMBER }}> *</span>;
+}
+
+function SelectField({
+  id, value, onChange, placeholder, options, required = false,
+}: {
+  id: string;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+  placeholder: string;
+  options: string[];
+  required?: boolean;
+}) {
+  return (
+    <div className="relative">
+      <select
+        id={id}
+        required={required}
+        value={value}
+        onChange={onChange}
+        className={`${field} appearance-none pr-10 ${value ? "" : "text-[#3A4654]"}`}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 mt-1 size-4 -translate-y-1/2 text-[#0C2440]" />
+    </div>
+  );
 }
 
 // ─── PAGE ───────────────────────────────────────────────────────────────────────
 export default function BookADemoPage() {
   const [form, setForm] = useState({
-    firstName: "", lastName: "", email: "", company: "",
-    teamSize: "", useCase: "", date: "", time: TIMES[0], notes: "",
+    firstName: "", lastName: "", email: "", organization: "", country: "",
+    role: "", teamSize: "", useCase: "", notes: "",
   });
-  const [agree, setAgree] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const set = (k: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -68,7 +96,8 @@ export default function BookADemoPage() {
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   const canSubmit =
-    form.firstName.trim() && form.lastName.trim() && emailOk && form.company.trim() && form.useCase && agree;
+    form.firstName.trim() && form.lastName.trim() && emailOk && form.organization.trim() &&
+    form.country && form.role.trim() && form.useCase;
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,167 +105,169 @@ export default function BookADemoPage() {
   };
 
   return (
-    <div className={`${inter.variable} ${serif.variable} bg-[#F7F3EA] font-[family-name:var(--font-inter)] text-[#152436]`}>
+    <div className={`${inter.variable} font-[family-name:var(--font-inter)] text-[#0C2440]`}>
       {/* ─── Intro + form ─── */}
-      <section className="px-4 py-10 sm:px-6 sm:py-16 lg:pt-20">
-        <div className="mx-auto grid max-w-xl items-center gap-10 lg:max-w-254 lg:grid-cols-[minmax(0,1fr)_minmax(0,554px)] xl:gap-16">
+      <section className="bg-[#F7F5F0] px-4 py-10 sm:px-6 sm:py-14 lg:py-10">
+        <div className="mx-auto grid max-w-xl gap-10 lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_minmax(0,700px)] lg:gap-12">
           {/* Left column */}
-          <div>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase leading-5 tracking-wide text-[#00BFA6]">
-              <span className="h-0.5 w-4 rounded-xs bg-[#00BFA6]" /> Book a Demo
+          <div className="lg:pt-0">
+            <p className="text-sm font-bold uppercase tracking-[0.2em]" style={{ color: AMBER }}>
+              Book a Demo
             </p>
-            <h1 className={`mt-4 text-2xl leading-8 sm:text-3xl sm:leading-10 ${serifH}`}>
-              See ZoikoLogia™ work on <br className="hidden sm:block" />your team&apos;s actual questions.
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+              See governed accounting AI in action.
             </h1>
-            <p className="mt-4 text-sm leading-6 lg:max-w-sm text-[#5C6672]">
-              30 minutes, tailored to your role — not a generic slide deck. Bring a real question and we&apos;ll show
-              you exactly how Kriton™ handles it.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#3A4654] sm:text-xl">
+              Explore ZoikoLogia with a specialist in a personalized 30-minute demonstration tailored to your
+              team&apos;s workflows.
             </p>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-1 lg:gap-4">
-              {PROMISES.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="flex items-start gap-3">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-[#E3DED2] bg-white">
-                    <Icon className="size-3.5 text-[#00BFA6]" strokeWidth={2} />
-                  </span>
-                  <div>
-                    <p className={`text-sm leading-5 ${serifH}`}>{title}</p>
-                    <p className="mt-1 text-xs leading-5 lg:max-w-sm text-[#5C6672]">{body}</p>
-                  </div>
+            <h2 className="mt-10 text-2xl font-bold">What to expect</h2>
+            <ul className="mt-5 space-y-5">
+              {EXPECT.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-4 text-lg text-[#3A4654]">
+                  <Icon className="size-8 shrink-0" strokeWidth={1.5} style={{ color: AMBER }} />
+                  {text}
                 </li>
               ))}
             </ul>
+
+            <div className="relative mt-8 aspect-556/230 w-full overflow-hidden rounded-xl shadow-md">
+              <Image
+                src="/images/book-demo-specialists.webp"
+                alt="Two finance specialists reviewing a demonstration on a laptop"
+                fill
+                sizes="(max-width:1024px) 100vw, 560px"
+                className="object-cover"
+              />
+            </div>
+
+            <p className="mt-6 text-base text-[#3A4654]">
+              Evaluating for your organization?{" "}
+              <Link href="/request-pilot" className="ml-2 inline-flex items-center gap-1 font-bold text-[#0C2440] underline underline-offset-4">
+                Request Pilot <ArrowRight className="size-4" />
+              </Link>
+            </p>
           </div>
 
           {/* Form card */}
-          <div className="rounded-2xl border border-[#E3DED2] bg-white p-5 sm:p-8">
+          <div className="self-start rounded-2xl border border-[#E3DED2] bg-white p-5 shadow-sm sm:p-8">
             {submitted ? (
-              <div className="py-10 text-center">
-                <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-[#00BFA6]/10">
-                  <Check className="size-5 text-[#00BFA6]" />
+              <div className="py-16 text-center">
+                <span className="mx-auto flex size-12 items-center justify-center rounded-full" style={{ backgroundColor: `${AMBER}1A` }}>
+                  <Check className="size-6" style={{ color: AMBER }} />
                 </span>
-                <h2 className={`mt-4 text-xl ${serifH}`}>Demo request received.</h2>
-                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#5C6672]">
+                <h2 className="mt-4 text-2xl font-extrabold">Demo request received.</h2>
+                <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-[#3A4654]">
                   Thanks, {form.firstName}. We&apos;ll follow up at{" "}
-                  <span className="font-semibold text-[#152436]">{form.email}</span> to confirm a time, typically within
-                  one business day.
+                  <span className="font-semibold text-[#0C2440]">{form.email}</span> to arrange a time, typically
+                  within one business day.
                 </p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} noValidate className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2 sm:gap-3.5">
-                  <div>
-                    <label htmlFor="firstName" className={label}>First name<Req /></label>
-                    <input id="firstName" autoComplete="given-name" required className={field} value={form.firstName} onChange={set("firstName")} />
+              <>
+                <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Request your demo</h2>
+                <p className="mt-2 text-base text-[#3A4654] sm:text-lg">
+                  Tell us a little about your team. We&apos;ll contact you to arrange a time.
+                </p>
+                <p className="mt-3 text-sm text-[#5C6672]">Required fields are marked<Req /></p>
+
+                <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4">
+                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                    <div>
+                      <label htmlFor="firstName" className={label}>First name<Req /></label>
+                      <input id="firstName" autoComplete="given-name" required className={field} value={form.firstName} onChange={set("firstName")} />
+                    </div>
+                    <div>
+                      <label htmlFor="lastName" className={label}>Last name<Req /></label>
+                      <input id="lastName" autoComplete="family-name" required className={field} value={form.lastName} onChange={set("lastName")} />
+                    </div>
                   </div>
+
                   <div>
-                    <label htmlFor="lastName" className={label}>Last name<Req /></label>
-                    <input id="lastName" autoComplete="family-name" required className={field} value={form.lastName} onChange={set("lastName")} />
+                    <label htmlFor="email" className={label}>Work email<Req /></label>
+                    <input id="email" type="email" autoComplete="email" required className={field} value={form.email} onChange={set("email")} />
                   </div>
-                </div>
 
-                <div>
-                  <label htmlFor="email" className={label}>Work email<Req /></label>
-                  <input id="email" type="email" autoComplete="email" required className={field} value={form.email} onChange={set("email")} />
-                </div>
+                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                    <div>
+                      <label htmlFor="organization" className={label}>Organization<Req /></label>
+                      <input id="organization" autoComplete="organization" required className={field} value={form.organization} onChange={set("organization")} />
+                    </div>
+                    <div>
+                      <label htmlFor="country" className={label}>Country / region<Req /></label>
+                      <SelectField id="country" required value={form.country} onChange={set("country")} placeholder="Select country" options={COUNTRIES} />
+                    </div>
+                  </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 sm:gap-3.5">
+                  <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                    <div>
+                      <label htmlFor="role" className={label}>Role / job title<Req /></label>
+                      <input id="role" autoComplete="organization-title" required className={field} value={form.role} onChange={set("role")} />
+                    </div>
+                    <div>
+                      <label htmlFor="teamSize" className={label}>Team size (optional)</label>
+                      <SelectField id="teamSize" value={form.teamSize} onChange={set("teamSize")} placeholder="Select" options={TEAM_SIZES} />
+                    </div>
+                  </div>
+
                   <div>
-                    <label htmlFor="company" className={label}>Company<Req /></label>
-                    <input id="company" autoComplete="organization" required className={field} value={form.company} onChange={set("company")} />
+                    <label htmlFor="useCase" className={label}>Primary use case<Req /></label>
+                    <SelectField id="useCase" required value={form.useCase} onChange={set("useCase")} placeholder="Select your primary use case" options={USE_CASES} />
                   </div>
+
                   <div>
-                    <label htmlFor="teamSize" className={label}>Team size</label>
-                    <select id="teamSize" className={`${field} px-4`} value={form.teamSize} onChange={set("teamSize")}>
-                      <option value="">Select…</option>
-                      {TEAM_SIZES.map((s) => <option key={s}>{s}</option>)}
-                    </select>
+                    <label htmlFor="notes" className={label}>Anything else? (optional)</label>
+                    <textarea
+                      id="notes"
+                      rows={3}
+                      placeholder="Tell us what you’d like to explore."
+                      className={`${field} h-auto resize-y py-3`}
+                      value={form.notes}
+                      onChange={set("notes")}
+                    />
                   </div>
-                </div>
 
-                <div>
-                  <label htmlFor="useCase" className={label}>Primary use case<Req /></label>
-                  <select id="useCase" required className={`${field} px-4`} value={form.useCase} onChange={set("useCase")}>
-                    <option value="">Select…</option>
-                    {USE_CASES.map((u) => <option key={u}>{u}</option>)}
-                  </select>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 sm:gap-3.5">
-                  <div>
-                    <label htmlFor="date" className={label}>Preferred date</label>
-                    <input id="date" type="date" className={field} value={form.date} onChange={set("date")} />
+                  <div className="space-y-2 pt-1 text-sm text-[#3A4654]">
+                    <p>Please do not include confidential client or financial information.</p>
+                    <p>
+                      We&apos;ll use your details to arrange your demo. See our{" "}
+                      <Link href="/privacy-security" className="font-bold text-[#0C2440] underline underline-offset-2">Privacy Notice.</Link>
+                    </p>
                   </div>
-                  <div>
-                    <label htmlFor="time" className={label}>Preferred time</label>
-                    <select id="time" className={`${field} px-4`} value={form.time} onChange={set("time")}>
-                      {TIMES.map((t) => <option key={t}>{t}</option>)}
-                    </select>
-                  </div>
-                </div>
 
-                <div>
-                  <label htmlFor="notes" className={label}>What would you like us to cover? (optional)</label>
-                  <textarea
-                    id="notes"
-                    rows={3}
-                    placeholder="A specific workflow, question, or concern…"
-                    className={`${field} h-auto resize-y py-2.5`}
-                    value={form.notes}
-                    onChange={set("notes")}
-                  />
-                </div>
+                  <button
+                    type="submit"
+                    disabled={!canSubmit}
+                    className="flex w-full items-center justify-center gap-3 rounded-md px-5 py-3.5 text-lg font-bold text-[#0C2440] shadow-md transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                    style={{ backgroundColor: AMBER }}
+                  >
+                    Request My Demo <ArrowRight className="size-5" />
+                  </button>
 
-                <label className="flex items-start gap-2 py-2 text-xs leading-5 text-[#5C6672]">
-                  <input
-                    type="checkbox"
-                    checked={agree}
-                    onChange={(e) => setAgree(e.target.checked)}
-                    className="mt-0.5 size-4 shrink-0 accent-[#00BFA6] sm:mt-1 sm:size-3.5"
-                  />
-                  <span>
-                    I agree to be contacted about scheduling this demo, subject to the{" "}
-                    <Link href="/privacy-security" className="underline hover:text-[#152436]">Privacy Policy</Link>.
-                  </span>
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={!canSubmit}
-                  className="w-full rounded-md bg-[#EE9327] px-5 py-3.5 text-sm font-semibold text-white sm:py-3 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  Request My Demo
-                </button>
-              </form>
+                  <p className="flex items-center justify-center gap-3 text-base text-[#3A4654]">
+                    <CalendarDays className="size-5 text-[#0C2440]" strokeWidth={1.5} />
+                    Scheduling is confirmed by our team.
+                  </p>
+                </form>
+              </>
             )}
           </div>
         </div>
       </section>
 
-      {/* ─── FAQ ─── */}
-      <section className="px-4 pt-2 pb-10 sm:px-6 sm:pt-8 sm:pb-12">
-        <div className="mx-auto max-w-[720px] border-t border-[#E3DED2]">
-          {FAQS.map((f, i) => {
-            const open = openFaq === i;
-            return (
-              <div key={f.q} className="border-b border-[#E3DED2]">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? null : i)}
-                  aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left"
-                >
-                  <span className={`text-sm ${serifH}`}>{f.q}</span>
-                  {open ? (
-                    <Minus className="size-4 shrink-0 text-[#1F3A5C]" />
-                  ) : (
-                    <Plus className="size-4 shrink-0 text-[#1F3A5C]" />
-                  )}
-                </button>
-                {open && <p className="pb-4 text-xs leading-5 text-[#5C6672]">{f.a}</p>}
-              </div>
-            );
-          })}
+      {/* ─── Feature strip ─── */}
+      <section className="border-t border-[#E3DED2] bg-white px-4 py-8 sm:px-6">
+        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-0">
+          {FEATURES.map(({ icon: Icon, text }, i) => (
+            <div
+              key={text}
+              className={`flex items-center gap-5 sm:justify-center sm:px-6 ${i > 0 ? "sm:border-l sm:border-[#E3DED2]" : ""}`}
+            >
+              <Icon className="size-10 shrink-0" strokeWidth={1.25} style={{ color: AMBER }} />
+              <span className="text-xl font-bold leading-snug" style={{ whiteSpace: "pre-line" }}>{text}</span>
+            </div>
+          ))}
         </div>
       </section>
     </div>
