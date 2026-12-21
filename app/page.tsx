@@ -7,7 +7,7 @@ import {
   ArrowRight, Check, ShieldCheck, FileText, Scale, Lock, GitBranch,
   BookOpen, Network, Database, ClipboardCheck, Gauge, Building2,
   Calculator, Users, GraduationCap, Plus, Minus, Search, MapPin, Eye,
-  PenLine, Globe, Info, ArrowUpRight,
+  PenLine, Globe, Info, ArrowUpRight, Layers, FileCheck, Play,
 } from "lucide-react";
 
 /* ── palette ── */
@@ -66,15 +66,11 @@ function ImageSlot({
 
 /* ── data ── */
 
-const trustedLogos = ["Halden & Cole", "Ashworth Group", "Merrow Partners", "Colton Reeves", "Faircroft & Co."];
-
-const advisorStatus = [
-  { label: "Source-backed answer", color: GREEN },
-  { label: "Risk: High", color: RED },
-  { label: "Jurisdiction: US", color: GREEN },
-  { label: "Evidence checklist", color: AMBER },
-  { label: "Audit saved", color: GREEN },
-  { label: "Escalation available", color: AMBER },
+const heroFeatures = [
+  { icon: Layers,      text: "Source-backed\nintelligence" },
+  { icon: ShieldCheck, text: "Governed AI\narchitecture" },
+  { icon: FileCheck,   text: "Evidence-ready\nworkflows" },
+  { icon: Users,       text: "Human oversight" },
 ];
 
 const journeySteps = [
@@ -197,114 +193,75 @@ export default function Page() {
   return (
     <div style={{ backgroundColor: CREAM }}>
 
-   <section className="relative overflow-hidden bg-[#0d1b2e]">
-  {/* Right-side image with left gradient fade */}
-  <div className="absolute inset-y-0 right-0 w-full lg:w-[55%]">
-    <img
-      src="/images/Senior audit professional reviewing financial statements.png"
-      alt=""
-      className="h-full w-full object-cover object-center"
-    />
+      {/* ══════════════════════════ HERO ══════════════════════════ */}
+      <section className="relative overflow-hidden bg-[#0d1b2e]">
+        {/* Background image (advisor preview card is part of the image) */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/home-hero-ai-advisor.webp"
+            alt="A finance professional reviewing a chart report beside a laptop, with an illustrative ZoikoLogia AI Advisor preview card"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[70%_center] lg:object-right"
+          />
+          {/* Left fade for text readability */}
+          <div className="absolute inset-0 bg-linear-to-r from-[#0d1b2e] via-[#0d1b2e]/75 to-transparent lg:via-[#0d1b2e]/40 lg:to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#0d1b2e]/70 to-transparent" />
+        </div>
 
-    {/* Strong fade from left/navy into the image */}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2e] via-[#0d1b2e]/70 via-[25%] to-transparent" />
+        <div className="relative z-10 mx-auto flex min-h-140 max-w-7xl items-center px-6 py-16 lg:min-h-170 lg:py-24">
+          <div className="max-w-3xl">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] sm:text-sm" style={{ color: AMBER }}>
+              Governed AI for Accounting &amp; Finance
+            </p>
 
-    {/* Slight dark overlay over the image */}
-    <div className="absolute inset-0 bg-[#0d1b2e]/10" />
-  </div>
+            <h1 className="text-[1.75rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <span className="block whitespace-nowrap">Accounting &amp; financial</span>
+              <span className="block whitespace-nowrap">intelligence,</span>
+              <span className="block whitespace-nowrap" style={{ color: AMBER }}>governed by design.</span>
+            </h1>
 
-  <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 lg:py-14">
-    <div className="max-w-xl">
-      <Eyebrow>Governed AI for Accounting</Eyebrow>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-gray-200 sm:text-xl">
+              Research, analyze, prepare and review professional work with source-backed AI.
+            </p>
 
-      <h1 className="font-serif text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl">
-        AI accounting intelligence,
-        <br />
-        <span style={{ color: AMBER }}>governed by design.</span>
-      </h1>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/book-a-demo"
+                className="inline-flex items-center rounded-md px-8 py-4 text-base font-bold text-[#0d1b2e] transition-opacity hover:opacity-90"
+                style={{ backgroundColor: AMBER }}
+              >
+                Book a Demo
+              </Link>
+              <Link
+                href="/kriton-ai"
+                className="inline-flex items-center gap-3 rounded-md border-2 border-white/80 px-8 py-4 text-base font-bold text-white transition-colors hover:bg-white/10"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                See AI Advisor in Action
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-300">
-        Kriton&trade; helps accounting professionals work through tax, audit,
-        payroll, and compliance questions — grounded in real sources,
-        not model memory.
-      </p>
-
-      <div className="mt-5 flex flex-wrap gap-3">
-        <AmberBtn href="/book-a-demo">
-          Book a Demo
-        </AmberBtn>
-
-        <GhostBtn href="/kriton-ai" dark>
-          See Kriton&trade; in action
-          <ArrowRight className="ml-1 inline h-4 w-4" />
-        </GhostBtn>
-      </div>
-
-      <div className="mt-6 border-t border-white/10 pt-4">
-        <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-gray-500">
-          Trusted by finance &amp; accounting leaders
-        </p>
-
-        <div className="flex flex-wrap gap-x-5 gap-y-1">
-          {trustedLogos.map((l) => (
-            <span
-              key={l}
-              className="font-serif text-xs font-semibold text-gray-400"
+      {/* ══════════════════════════ HERO FEATURE STRIP ══════════════════════════ */}
+      <section className="bg-[#0d1b2e]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          {heroFeatures.map((f, i) => (
+            <div
+              key={f.text}
+              className={`flex items-center gap-5 lg:justify-center lg:px-6 ${i > 0 ? "lg:border-l lg:border-white/20" : ""}`}
             >
-              {l}
-            </span>
+              <f.icon className="h-11 w-11 shrink-0" strokeWidth={1.5} style={{ color: AMBER }} />
+              <span className="text-lg font-bold leading-snug text-white sm:text-xl" style={{ whiteSpace: "pre-line" }}>
+                {f.text}
+              </span>
+            </div>
           ))}
         </div>
-      </div>
-    </div>
-
-    {/* Kriton card — positioned over the image */}
-    <div className="absolute right-6 top-10 z-20 hidden w-52 rounded-xl border border-white/10 bg-[#0a1626]/95 p-3 shadow-2xl backdrop-blur lg:block">
-      <div className="mb-2 flex items-center justify-between">
-        <p className="text-[11px] font-bold text-white">
-          Kriton&trade; AI Advisor
-        </p>
-
-        <div className="flex gap-1.5">
-          <span className="text-[9px] text-gray-500">⛶</span>
-          <span className="text-[9px] text-gray-500">✕</span>
-        </div>
-      </div>
-
-      <ul className="space-y-1.5">
-        {advisorStatus.map((s) => (
-          <li
-            key={s.label}
-            className="flex items-center gap-2 text-[11px] text-gray-300"
-          >
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: s.color }}
-            />
-            {s.label}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-2 border-t border-white/10 pt-2">
-        <div className="mb-1 flex items-center justify-between text-[9px] text-gray-500">
-          <span>Confidence</span>
-          <span>92%</span>
-        </div>
-
-        <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: "92%",
-              backgroundColor: TEAL,
-            }}
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* ══════════════════════════ PERSONAS ══════════════════════════ */}
       <section className="py-20" style={{ backgroundColor: CREAM }}>
